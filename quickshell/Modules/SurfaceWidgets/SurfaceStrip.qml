@@ -3,6 +3,8 @@ import QtQuick
 import Quickshell
 import qs.Common
 import qs.DCommon.Widgets
+import qs.Services
+import "../../Common/IconFolders.js" as IconFolders
 import "../../Common/settings/DockConfig.js" as DockConfig
 
 FocusScope {
@@ -239,6 +241,16 @@ FocusScope {
         }
         return null;
     }
+    readonly property var blurSlots: {
+        layoutRevision;
+        const slots = [];
+        for (let i = 0; i < repeater.count; i++) {
+            const slot = repeater.itemAt(i);
+            if (slot)
+                slots.push(slot);
+        }
+        return slots;
+    }
     function releaseFocus() {
         for (let i = 0; i < repeater.count; i++) {
             const slot = repeater.itemAt(i);
@@ -346,6 +358,29 @@ FocusScope {
                 required property int index
                 required property var modelData
                 readonly property var widgetItem: appLoader.item ?? loader.item
+                readonly property var blurButton: widgetItem?.isAppButton ? widgetItem.dockButton : null
+                // [side, radius] of the tile the icon pack draws; null when it draws none.
+                readonly property var blurTile: IconFolders.innerRect(IconThemeService.tileShape)
+                readonly property real blurTileSize: blurTile ? Math.min(blurButton?.actualIconSize ?? 0, width, height) * blurTile[0] : 0
+                readonly property rect blurRect: {
+                    if (!visible || blurTileSize <= 0)
+                        return Qt.rect(0, 0, 0, 0);
+                    const s = targetScale;
+                    const origin = root.itemTransformOrigin;
+                    const left = scroll.x + x - scroll.contentX;
+                    const top = scroll.y + y - scroll.contentY;
+                    const bounce = (blurButton?.hoverAnimOffset ?? 0) * s;
+                    const cx = left + (origin === Item.Right ? width - width * s / 2 : origin === Item.Left ? width * s / 2 : width / 2) + (root.vertical ? bounce : 0);
+                    const cy = top + (origin === Item.Bottom ? height - height * s / 2 : origin === Item.Top ? height * s / 2 : height / 2) + (root.vertical ? 0 : bounce);
+                    const half = blurTileSize * s / 2;
+                    const center = root.vertical ? cy : cx;
+                    const start = scroll.clip ? Math.max(0, center - half) : center - half;
+                    const end = scroll.clip ? Math.min(root.availableSize, center + half) : center + half;
+                    if (end <= start)
+                        return Qt.rect(0, 0, 0, 0);
+                    return root.vertical ? Qt.rect(cx - half, start, half * 2, end - start) : Qt.rect(start, cy - half, end - start, half * 2);
+                }
+                readonly property real blurRadius: blurTile ? blurTileSize * targetScale * blurTile[1] : 0
                 readonly property bool flexible: root.flexible[index] ?? false
                 readonly property real naturalSize: modelData.enabled === false ? 0 : root.vertical ? (widgetItem?.implicitHeight || widgetItem?.height || 0) : (widgetItem?.implicitWidth || widgetItem?.width || 0)
                 readonly property bool dragging: root.draggingIndex === index
