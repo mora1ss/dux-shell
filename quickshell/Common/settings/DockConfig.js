@@ -26,7 +26,7 @@ function create(id, name) {
         margin: 8,
         notch: false,
         bottomGap: 0,
-        transparency: 1,
+        transparency: 0.8,
         followInterfaceStyle: true,
         autoHide: false,
         smartAutoHide: true,

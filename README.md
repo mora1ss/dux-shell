@@ -71,7 +71,7 @@ https://github.com/user-attachments/assets/d310418b-cc44-4ace-ac0d-2fc0c851291d
 ## Installation
 
 ```bash
-curl -fsSL https://install.duxlabs.dev | sh
+curl -fsSL https://raw.githubusercontent.com/mora1ss/dux-shell/master/core/install.sh | sh
 ```
 
 One command installs DMS and all dependencies on Arch, Fedora, Debian, Ubuntu, openSUSE, or Gentoo.

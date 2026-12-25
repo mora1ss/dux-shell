@@ -93,7 +93,7 @@ var LOCAL_SPEC = {
         def: true
     },
     popupTransparency: {
-        def: 1.0,
+        def: 0.8,
         coerce: Util.percentToUnit,
         onChange: "regenFollowingTerminals"
     },
@@ -1961,7 +1961,7 @@ var LOCAL_SPEC = {
                 bottomGap: 0,
                 attachToScreenEdge: false,
                 followInterfaceStyle: true,
-                transparency: 1.0,
+                transparency: 0.8,
                 surfaceColor: "default",
                 surfaceCustomColor: "#6750A4",
                 widgetFollowInterfaceStyle: true,

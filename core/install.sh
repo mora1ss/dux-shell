@@ -35,14 +35,14 @@ aarch64)
     ;;
 esac
 
-REPO_URL="https://github.com/duxlabs-dev/dux-shell"
+REPO_URL="https://github.com/mora1ss/dux-shell"
 ASSET="duxinstall-$ARCH.gz"
 
 # The web redirect has no per-ip quota; api.github.com allows 60 unauthenticated requests per hour per ip
 LATEST_VERSION=$(curl -sI "$REPO_URL/releases/latest" | tr -d '\r' | awk 'tolower($1) == "location:" { sub(".*/releases/tag/", "", $2); print $2 }')
 
 if [ -z "$LATEST_VERSION" ]; then
-    API_RESPONSE=$(curl -sL https://api.github.com/repos/duxlabs-dev/dux-shell/releases/latest)
+    API_RESPONSE=$(curl -sL https://api.github.com/repos/mora1ss/dux-shell/releases/latest)
     LATEST_VERSION=$(printf "%s" "$API_RESPONSE" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
 fi
 
