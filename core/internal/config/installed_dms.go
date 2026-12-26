@@ -38,7 +38,26 @@ func (cd *ConfigDeployer) DeployWithInstalledDMS(ctx context.Context, wm deps.Wi
 		}
 	}
 	terminalResults, err := cd.deployTerminalSelective(terminal, replaceConfigs)
-	return append(results, terminalResults...), err
+	results = append(results, terminalResults...)
+	if err != nil {
+		return results, err
+	}
+
+	if shouldReplaceConfig(replaceConfigs, "Fastfetch") {
+		fastfetchResults, fastfetchErr := cd.DeployFastfetchConfig()
+		results = append(results, fastfetchResults...)
+		if fastfetchErr != nil {
+			return results, fastfetchErr
+		}
+	}
+	if shouldReplaceConfig(replaceConfigs, "Fish") {
+		fishResult, fishErr := cd.DeployFishConfig()
+		results = append(results, fishResult)
+		if fishErr != nil {
+			return results, fishErr
+		}
+	}
+	return results, nil
 }
 
 func hasResult(results []DeploymentResult, configType string) bool {

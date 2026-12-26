@@ -3,7 +3,7 @@ name: Update installer
 on:
   push:
     branches: [master]
-    # Templates ship with dms, so embedded/ is left out; anything else rides along with the next build.
+    # Rebuild the installer when code or embedded config it ships changes.
     paths:
       - "core/cmd/duxinstall/**"
       - "core/internal/tui/**"
@@ -11,7 +11,6 @@ on:
       - "core/internal/distros/**"
       - "core/internal/deps/**"
       - "core/internal/config/**"
-      - "!core/internal/config/embedded/**"
       - "!core/**/*_test.go"
       - "core/install.sh"
       - ".github/workflows/installer.yml"

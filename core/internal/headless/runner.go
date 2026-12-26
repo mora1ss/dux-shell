@@ -31,11 +31,13 @@ var validConfigNames = map[string]string{
 	"ghostty":   "Ghostty",
 	"kitty":     "Kitty",
 	"alacritty": "Alacritty",
+	"fastfetch": "Fastfetch",
+	"fish":      "Fish",
 }
 
 // orderedConfigNames defines the canonical order for config names in output.
 // Must be kept in sync with validConfigNames.
-var orderedConfigNames = []string{"niri", "hyprland", "mango", "ghostty", "kitty", "alacritty"}
+var orderedConfigNames = []string{"niri", "hyprland", "mango", "ghostty", "kitty", "alacritty", "fastfetch", "fish"}
 
 // Config holds all CLI parameters for unattended installation.
 type Config struct {
@@ -456,7 +458,7 @@ func (r *Runner) buildReplaceConfigs() (map[string]bool, error) {
 		}
 		deployerKey, ok := validConfigNames[strings.ToLower(name)]
 		if !ok {
-			return nil, fmt.Errorf("--replace-configs: unknown config %q; valid values: niri, hyprland, mango, ghostty, kitty, alacritty", name)
+			return nil, fmt.Errorf("--replace-configs: unknown config %q; valid values: niri, hyprland, mango, ghostty, kitty, alacritty, fastfetch, fish", name)
 		}
 		result[deployerKey] = true
 	}

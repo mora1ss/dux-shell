@@ -206,6 +206,10 @@ func (m Model) configReplacementNote() string {
 		return "Replacing Kitty writes the DMS terminal defaults, theme include, and tab styling."
 	case "Alacritty":
 		return "Replacing Alacritty writes the DMS terminal defaults and theme import."
+	case "Fastfetch":
+		return "Replacing Fastfetch writes the DMS fastfetch config and ASCII art."
+	case "Fish":
+		return "Replacing Fish writes the DMS fish config."
 	default:
 		return ""
 	}
@@ -308,12 +312,23 @@ func (m Model) terminalConfigInfo() ExistingConfigInfo {
 	}
 }
 
+func (m Model) fastfetchConfigInfo() ExistingConfigInfo {
+	configDir := filepath.Join(os.Getenv("HOME"), ".config")
+	return statConfig("Fastfetch", filepath.Join(configDir, "fastfetch", "config.jsonc"))
+}
+
+func (m Model) fishConfigInfo() ExistingConfigInfo {
+	configDir := filepath.Join(os.Getenv("HOME"), ".config")
+	return statConfig("Fish", filepath.Join(configDir, "fish", "config.fish"))
+}
+
 func (m Model) checkExistingConfigurations() tea.Cmd {
 	return func() tea.Msg {
 		configs := []ExistingConfigInfo{m.wmConfigInfo()}
 		if path, ok := config.ExistingBinds(m.chosenWindowManager()); ok {
 			configs = append(configs, ExistingConfigInfo{ConfigType: config.BindsConfigType, Path: path, Exists: true})
 		}
-		return configCheckResult{configs: append(configs, m.terminalConfigInfo())}
+		configs = append(configs, m.terminalConfigInfo(), m.fastfetchConfigInfo(), m.fishConfigInfo())
+		return configCheckResult{configs: configs}
 	}
 }
