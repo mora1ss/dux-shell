@@ -523,4 +523,3 @@ func TestApplyPrivescTool(t *testing.T) {
 		t.Errorf("error %q does not mention --privesc", err.Error())
 	}
 }
-

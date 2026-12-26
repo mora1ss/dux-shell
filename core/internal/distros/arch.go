@@ -301,7 +301,6 @@ func (a *ArchDistribution) getDankCalendarMapping(variant deps.PackageVariant) P
 	return PackageMapping{Name: "dux-calendar-bin", Repository: RepoTypeAUR}
 }
 
-
 func (a *ArchDistribution) getDMSGreeterMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {
 		return PackageMapping{Name: "dux-greeter-git", Repository: RepoTypeAUR}
