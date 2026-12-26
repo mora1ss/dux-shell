@@ -117,7 +117,7 @@ func (g *GentooDistribution) DetectDependenciesWithTerminal(ctx context.Context,
 
 	dependencies = append(dependencies, g.detectMatugen())
 	dependencies = append(dependencies, g.detectDanksearch())
-	dependencies = append(dependencies, g.detectDuxFiles())
+	dependencies = append(dependencies, g.detectNautilus())
 
 	return dependencies, nil
 }
@@ -175,7 +175,7 @@ func (g *GentooDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 		"matugen":         {Name: "x11-misc/matugen", Repository: RepoTypeGURU, AcceptKeywords: archKeyword},
 		"dms (Dux Shell)": g.getDmsMapping(),
 		"dux-search":      {Name: "dux-desktop/dux-search", Repository: RepoTypeGURU, AcceptKeywords: archKeyword},
-		"dux-files":       {Name: "dux-desktop/dux-files", Repository: RepoTypeGURU, AcceptKeywords: archKeyword},
+		"nautilus":        {Name: "gnome-base/nautilus", Repository: RepoTypeSystem},
 	}
 
 	switch wm {

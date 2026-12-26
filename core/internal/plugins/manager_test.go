@@ -442,7 +442,7 @@ func TestReplacedEditorPluginIsLeftAlone(t *testing.T) {
 		"another app's lock": func(editor *Manager, _ afero.Fs, _ string) string {
 			lock, err := editor.lockStore().Load()
 			require.NoError(t, err)
-			lock.App = "dux-files"
+			lock.App = "other-app"
 			require.NoError(t, editor.lockStore().Write(lock))
 			return "duxForge"
 		},
@@ -498,9 +498,9 @@ func TestEditorPluginUnderAnotherManifestIDIsNotInstalled(t *testing.T) {
 
 func TestPluginGoesToItsOwnApp(t *testing.T) {
 	manager, editor, fs := setupEditor(t)
-	files := &Manager{fs: fs, pluginsDir: "/test-files-plugins", lockPath: "/config/files.lock.json", gitClient: manager.gitClient, app: &App{ID: "dux-files"}}
+	files := &Manager{fs: fs, pluginsDir: "/test-files-plugins", lockPath: "/config/files.lock.json", gitClient: manager.gitClient, app: &App{ID: "sample-app"}}
 	manager.apps = append(manager.apps, files)
-	plugin := Plugin{ID: "tagger", Name: "Tagger", Capabilities: []string{"dux-files"}, Repo: forgeRepo}
+	plugin := Plugin{ID: "tagger", Name: "Tagger", Capabilities: []string{"sample-app"}, Repo: forgeRepo}
 
 	require.NoError(t, manager.Install(plugin))
 

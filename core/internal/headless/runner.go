@@ -52,7 +52,6 @@ type Config struct {
 	Yes               bool
 	DuxSearch         bool // install dux-search and enable its user service
 	DuxCalendar       bool // install dux-calendar
-	DuxFiles          bool // install dux-files
 	DuxGreeter        bool // install dux-greeter
 }
 
@@ -386,12 +385,6 @@ func (r *Runner) buildDisabledItems(dependencies []deps.Dependency) (map[string]
 			return nil, fmt.Errorf("--dux-calendar: not available on this distribution")
 		}
 		delete(disabledItems, "dux-calendar")
-	}
-	if r.cfg.DuxFiles {
-		if !r.depExists(dependencies, "dux-files") {
-			return nil, fmt.Errorf("--dux-files: not available on this distribution")
-		}
-		delete(disabledItems, "dux-files")
 	}
 	if r.cfg.DuxGreeter {
 		if !r.depExists(dependencies, "dux-greeter") {

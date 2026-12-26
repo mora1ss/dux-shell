@@ -37,7 +37,6 @@ var switchAliases = map[string]string{
 	"greeter":        "dux-greeter",
 	"dux-calendar":   "dux-calendar",
 	"dankcalendar":   "dux-calendar",
-	"dux-files":      "dux-files",
 	"dux-search":     "dux-search",
 	"danksearch":     "dux-search",
 }
@@ -50,7 +49,7 @@ var switchCmd = &cobra.Command{
 	Long: `Switch installed DMS packages between stable releases and beta builds.
 
 With no packages, dms, dux-qt-runtime and dux-greeter switch together. Name packages
-(dms, dux-qt-runtime, dux-greeter, dux-calendar, dux-search, dux-files) to switch only those.
+(dms, dux-qt-runtime, dux-greeter, dux-calendar, dux-search) to switch only those.
 
 Settings, plugins, themes and session state are backed up before anything changes.
 Settings written by beta can lose options on stable, so switching back to stable

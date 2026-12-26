@@ -88,7 +88,7 @@ func (v *VoidDistribution) DetectDependenciesWithTerminal(ctx context.Context, w
 	dependencies = append(dependencies, v.detectMatugen())
 	dependencies = append(dependencies, v.detectDanksearch())
 	dependencies = append(dependencies, v.detectDankCalendar())
-	dependencies = append(dependencies, v.detectDuxFiles())
+	dependencies = append(dependencies, v.detectNautilus())
 
 	return dependencies, nil
 }
@@ -310,7 +310,7 @@ func (v *VoidDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, 
 		"dux-greeter":     variantMapping("dux-greeter", variants["dux-greeter"], RepoTypeXBPS, VoidDepsRepo),
 		"dux-search":      {Name: "dux-search", Repository: RepoTypeXBPS, RepoURL: VoidDepsRepo},
 		"dux-calendar":    {Name: "dux-calendar", Repository: RepoTypeXBPS, RepoURL: VoidDepsRepo},
-		"dux-files":       {Name: "dux-files", Repository: RepoTypeXBPS, RepoURL: VoidDepsRepo},
+		"nautilus":        {Name: "nautilus", Repository: RepoTypeSystem},
 	}
 
 	switch wm {

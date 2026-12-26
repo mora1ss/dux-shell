@@ -86,7 +86,7 @@ func (d *DebianDistribution) DetectDependenciesWithTerminal(ctx context.Context,
 	dependencies = append(dependencies, d.detectMatugen())
 	dependencies = append(dependencies, d.detectDanksearch())
 	dependencies = append(dependencies, d.detectCalendarPackage(d.packageInstalled))
-	dependencies = append(dependencies, d.detectFilesPackage(d.packageInstalled))
+	dependencies = append(dependencies, d.detectNautilus())
 
 	return dependencies, nil
 }
@@ -164,7 +164,7 @@ func (d *DebianDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 		"ghostty":         {Name: "ghostty", Repository: RepoTypeOBS, RepoURL: obsDeps},
 		"dux-search":      {Name: "dux-search", Repository: RepoTypeOBS, RepoURL: obsDeps},
 		"dux-calendar":    variantMapping("dux-calendar", variants["dux-calendar"], RepoTypeOBS, obsDeps),
-		"dux-files":       variantMapping("dux-files", variants["dux-files"], RepoTypeOBS, obsDeps),
+		"nautilus":        {Name: "nautilus", Repository: RepoTypeSystem},
 	}
 
 	if wm == deps.WindowManagerNiri {

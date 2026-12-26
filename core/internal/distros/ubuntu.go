@@ -91,7 +91,7 @@ func (u *UbuntuDistribution) DetectDependenciesWithTerminal(ctx context.Context,
 	dependencies = append(dependencies, u.detectMatugen())
 	dependencies = append(dependencies, u.detectDanksearch())
 	dependencies = append(dependencies, u.detectCalendarPackage(u.packageInstalled))
-	dependencies = append(dependencies, u.detectFilesPackage(u.packageInstalled))
+	dependencies = append(dependencies, u.detectNautilus())
 
 	return dependencies, nil
 }
@@ -205,7 +205,7 @@ func (u *UbuntuDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 		"ghostty":         {Name: "ghostty", Repository: RepoTypePPA, RepoURL: ppaDeps},
 		"dux-search":      {Name: "dux-search", Repository: RepoTypePPA, RepoURL: ppaDeps},
 		"dux-calendar":    variantMapping("dux-calendar", variants["dux-calendar"], RepoTypePPA, ppaDeps),
-		"dux-files":       variantMapping("dux-files", variants["dux-files"], RepoTypePPA, ppaDeps),
+		"nautilus":        {Name: "nautilus", Repository: RepoTypeSystem},
 	}
 
 	switch wm {

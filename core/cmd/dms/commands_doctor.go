@@ -1655,7 +1655,6 @@ func checkOptionalDependencies() []checkResult {
 		{"khal", "khal", "Calendar events", false},
 		{"dux-search", "dsearch", "File search", false},
 		{"dux-calendar", "dcal", "Calendar app", false},
-		{"dux-files", "dfiles", "File manager", false},
 		{"fprintd", "fprintd-list", "Fingerprint auth", false},
 	}
 

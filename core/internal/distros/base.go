@@ -112,8 +112,17 @@ func (b *BaseDistribution) detectDankCalendar() deps.Dependency {
 	return b.detectOptionalPackage("dux-calendar", "Calendar application", b.commandExists("dcal") || b.commandExists("dankcalendar"))
 }
 
-func (b *BaseDistribution) detectDuxFiles() deps.Dependency {
-	return b.detectOptionalPackage("dux-files", "File manager", b.commandExists("dfiles"))
+func (b *BaseDistribution) detectNautilus() deps.Dependency {
+	status := deps.StatusMissing
+	if b.commandExists("nautilus") {
+		status = deps.StatusInstalled
+	}
+	return deps.Dependency{
+		Name:        "nautilus",
+		Status:      status,
+		Description: "File manager",
+		Required:    false,
+	}
 }
 
 // renamedPackages maps distro packages to their pre-rename names. rpm -q, dpkg-query and xbps-query
@@ -151,10 +160,6 @@ func (b *BaseDistribution) detectGreeterPackage(installed func(string) bool) dep
 func (b *BaseDistribution) detectCalendarPackage(installed func(string) bool) deps.Dependency {
 	_, gitInstalled := installedName(installed, "dux-calendar-git")
 	return withGitVariant(b.detectDankCalendar(), gitInstalled)
-}
-
-func (b *BaseDistribution) detectFilesPackage(installed func(string) bool) deps.Dependency {
-	return withGitVariant(b.detectDuxFiles(), installed("dux-files-git"))
 }
 
 func withGitVariant(dep deps.Dependency, gitInstalled bool) deps.Dependency {

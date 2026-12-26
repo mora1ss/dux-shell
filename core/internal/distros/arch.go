@@ -120,7 +120,7 @@ func (a *ArchDistribution) DetectDependenciesWithTerminal(ctx context.Context, w
 	dependencies = append(dependencies, a.detectMatugen())
 	dependencies = append(dependencies, a.detectDanksearch())
 	dependencies = append(dependencies, a.detectDankCalendar())
-	dependencies = append(dependencies, a.detectFilesPackage(a.packageInstalled))
+	dependencies = append(dependencies, a.detectNautilus())
 
 	return dependencies, nil
 }
@@ -227,7 +227,7 @@ func (a *ArchDistribution) GetPackageMappingWithVariants(wm deps.WindowManager, 
 		"accountsservice":        {Name: "accountsservice", Repository: RepoTypeSystem},
 		"dux-search":             a.getDanksearchMapping(variants["dux-search"]),
 		"dux-calendar":           a.getDankCalendarMapping(variants["dux-calendar"]),
-		"dux-files":              a.getDuxFilesMapping(variants["dux-files"]),
+		"nautilus":               {Name: "nautilus", Repository: RepoTypeSystem},
 	}
 
 	switch wm {
@@ -301,12 +301,6 @@ func (a *ArchDistribution) getDankCalendarMapping(variant deps.PackageVariant) P
 	return PackageMapping{Name: "dux-calendar-bin", Repository: RepoTypeAUR}
 }
 
-func (a *ArchDistribution) getDuxFilesMapping(variant deps.PackageVariant) PackageMapping {
-	if variant == deps.VariantGit {
-		return PackageMapping{Name: "dux-files-git", Repository: RepoTypeAUR}
-	}
-	return PackageMapping{Name: "dux-files-bin", Repository: RepoTypeAUR}
-}
 
 func (a *ArchDistribution) getDMSGreeterMapping(variant deps.PackageVariant) PackageMapping {
 	if variant == deps.VariantGit {

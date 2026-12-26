@@ -83,7 +83,7 @@ func (a *AerynOSDistribution) DetectDependenciesWithTerminal(ctx context.Context
 		a.detectMatugen(),
 		a.detectDanksearch(),
 		a.detectDankCalendar(),
-		a.detectDuxFiles(),
+		a.detectNautilus(),
 	), nil
 }
 
@@ -155,7 +155,7 @@ func (a *AerynOSDistribution) GetPackageMappingWithVariants(wm deps.WindowManage
 		"matugen":                system("matugen"),
 		"dux-search":             system("dux-search"),
 		"dux-calendar":           system("dux-calendar"),
-		"dux-files":              system("dux-files"),
+		"nautilus":               system("nautilus"),
 	}
 
 	switch wm {

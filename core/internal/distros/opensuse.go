@@ -91,7 +91,7 @@ func (o *OpenSUSEDistribution) DetectDependenciesWithTerminal(ctx context.Contex
 	dependencies = append(dependencies, o.detectMatugen())
 	dependencies = append(dependencies, o.detectDanksearch())
 	dependencies = append(dependencies, o.detectCalendarPackage(o.packageInstalled))
-	dependencies = append(dependencies, o.detectFilesPackage(o.packageInstalled))
+	dependencies = append(dependencies, o.detectNautilus())
 
 	return dependencies, nil
 }
@@ -292,7 +292,7 @@ func (o *OpenSUSEDistribution) GetPackageMappingWithVariants(wm deps.WindowManag
 		"matugen":         {Name: "matugen", Repository: RepoTypeOBS, RepoURL: obsDeps},
 		"dux-search":      {Name: "dux-search", Repository: RepoTypeOBS, RepoURL: obsDeps},
 		"dux-calendar":    variantMapping("dux-calendar", variants["dux-calendar"], RepoTypeOBS, obsDeps),
-		"dux-files":       variantMapping("dux-files", variants["dux-files"], RepoTypeOBS, obsDeps),
+		"nautilus":        {Name: "nautilus", Repository: RepoTypeSystem},
 	}
 
 	switch wm {

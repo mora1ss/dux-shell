@@ -133,7 +133,7 @@ func (f *FedoraDistribution) DetectDependenciesWithTerminal(ctx context.Context,
 	dependencies = append(dependencies, f.detectMatugen())
 	dependencies = append(dependencies, f.detectDanksearch())
 	dependencies = append(dependencies, f.detectCalendarPackage(f.packageInstalled))
-	dependencies = append(dependencies, f.detectFilesPackage(f.packageInstalled))
+	dependencies = append(dependencies, f.detectNautilus())
 
 	return dependencies, nil
 }
@@ -304,7 +304,7 @@ func (f *FedoraDistribution) GetPackageMappingWithVariants(wm deps.WindowManager
 		"dms (Dux Shell)": f.getDmsMapping(variants["dms (Dux Shell)"]),
 		"dux-search":      {Name: "dux-search", Repository: RepoTypeCOPR, RepoURL: coprDeps},
 		"dux-calendar":    variantMapping("dux-calendar", variants["dux-calendar"], RepoTypeCOPR, coprDeps),
-		"dux-files":       variantMapping("dux-files", variants["dux-files"], RepoTypeCOPR, coprDeps),
+		"nautilus":        {Name: "nautilus", Repository: RepoTypeSystem},
 	}
 
 	switch wm {

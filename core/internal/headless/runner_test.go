@@ -195,7 +195,6 @@ func TestBuildDisabledItems(t *testing.T) {
 		{Name: "dux-greeter", Status: deps.StatusMissing},
 		{Name: "dux-search", Status: deps.StatusMissing},
 		{Name: "dux-calendar", Status: deps.StatusMissing},
-		{Name: "dux-files", Status: deps.StatusMissing},
 		{Name: "waybar", Status: deps.StatusMissing, Required: true},
 	}
 
@@ -205,7 +204,6 @@ func TestBuildDisabledItems(t *testing.T) {
 		excludeDeps  []string
 		duxSearch    bool
 		duxCalendar  bool
-		duxFiles     bool
 		duxGreeter   bool
 		allFeatures  bool
 		deps         []deps.Dependency // nil means use the shared fixture
@@ -301,19 +299,6 @@ func TestBuildDisabledItems(t *testing.T) {
 			errContains: "--dux-calendar",
 		},
 		{
-			name:         "dux-files flag enables it",
-			duxFiles:     true,
-			wantEnabled:  []string{"dux-files"},
-			wantDisabled: []string{"dux-greeter", "dux-search", "dux-calendar"},
-		},
-		{
-			name:        "dux-files flag when unavailable errors",
-			duxFiles:    true,
-			deps:        []deps.Dependency{{Name: "niri", Status: deps.StatusInstalled, Required: true}},
-			wantErr:     true,
-			errContains: "--dux-files",
-		},
-		{
 			name:         "dux-greeter flag enables it",
 			duxGreeter:   true,
 			wantEnabled:  []string{"dux-greeter"},
@@ -347,7 +332,6 @@ func TestBuildDisabledItems(t *testing.T) {
 				ExcludeDeps: tt.excludeDeps,
 				DuxSearch:   tt.duxSearch,
 				DuxCalendar: tt.duxCalendar,
-				DuxFiles:    tt.duxFiles,
 				DuxGreeter:  tt.duxGreeter,
 				AllFeatures: tt.allFeatures,
 			})
@@ -540,36 +524,3 @@ func TestApplyPrivescTool(t *testing.T) {
 	}
 }
 
-func TestGitDepsDuxFilesPerDistro(t *testing.T) {
-	cases := []struct {
-		distro  string
-		wantPkg string // empty: no git build on this distro
-	}{
-		{"arch", "dux-files-git"},
-		{"fedora", "dux-files-git"},
-		{"void", ""},
-	}
-	for _, tc := range cases {
-		t.Run(tc.distro, func(t *testing.T) {
-			distro, err := distros.NewDistribution(tc.distro, nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			d := []deps.Dependency{{Name: "dux-files", Status: deps.StatusMissing, CanToggle: true}}
-			_, err = NewRunner(Config{GitDeps: []string{"dux-files"}}).applyGitVariants(d, gitVariantChecker(distro, deps.WindowManagerNiri, d))
-			if tc.wantPkg == "" {
-				if err == nil {
-					t.Fatal("expected --git-deps dux-files to be rejected")
-				}
-				return
-			}
-			if err != nil {
-				t.Fatal(err)
-			}
-			got := distro.GetPackageMappingWithVariants(deps.WindowManagerNiri, map[string]deps.PackageVariant{"dux-files": d[0].Variant})["dux-files"].Name
-			if got != tc.wantPkg {
-				t.Errorf("installs %q, want %q", got, tc.wantPkg)
-			}
-		})
-	}
-}

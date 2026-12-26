@@ -32,7 +32,7 @@ func (d *DebianDistribution) pikaPackageMapping(wm deps.WindowManager, variants 
 		"matugen":                system("matugen"),
 		"dux-search":             system("danksearch"),
 		"dux-calendar":           variantMapping("dankcalendar", variants["dux-calendar"], RepoTypeSystem, ""),
-		"dux-files":              variantMapping("dux-files", variants["dux-files"], RepoTypeSystem, ""),
+		"nautilus":               system("nautilus"),
 	}
 
 	switch wm {

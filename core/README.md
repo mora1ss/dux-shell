@@ -172,11 +172,10 @@ sudo -v && curl -fsSL https://install.duxlabs.dev | sh -s -- -c niri -t ghostty 
 | `--privesc <sudo\|doas\|run0>` | | Privilege escalation tool (default: autodetect) |
 | `--git` | | Install the git version of every dependency that has one |
 | `--git-deps <name,...>` | | Install the git version of specific dependencies (e.g. `niri,hyprland`) |
-| `--all-features` | | Enable all optional dependencies (`dux-greeter`, `dux-search`, `dux-calendar`, `dux-files`) |
+| `--all-features` | | Enable all optional dependencies (`dux-greeter`, `dux-search`, `dux-calendar`) |
 | `--dux-greeter` | | Install dux-greeter |
 | `--dux-search` | | Install dux-search and enable its user indexing service |
 | `--dux-calendar` | | Install dux-calendar |
-| `--dux-files` | | Install dux-files (dfiles file manager) |
 | `--include-deps <name,...>` | | Enable optional dependencies (e.g. `dux-greeter`) |
 | `--exclude-deps <name,...>` | | Skip specific dependencies |
 | `--replace-configs <name,...>` | | Replace specific configuration files (mutually exclusive with `--replace-configs-all`) |
@@ -185,7 +184,7 @@ sudo -v && curl -fsSL https://install.duxlabs.dev | sh -s -- -c niri -t ghostty 
 
 Headless mode requires `--yes` to proceed; without it, the installer exits with an error.
 Configuration files are not replaced by default unless `--replace-configs` or `--replace-configs-all` is specified.
-Optional packages (`dux-greeter`, `dux-search`, `dux-calendar`, `dux-files`) are disabled by default; enable them with their dedicated flags, `--include-deps`, or `--all-features`.
+Optional packages (`dux-greeter`, `dux-search`, `dux-calendar`) are disabled by default; enable them with their dedicated flags, `--include-deps`, or `--all-features`.
 The old `--dms-greeter`, `--danksearch` and `--dankcalendar` flags and dependency names still work but are deprecated.
 
 When no flags are provided, `duxinstall` launches the interactive TUI.
@@ -195,7 +194,7 @@ When no flags are provided, `duxinstall` launches the interactive TUI.
 Headless mode activates when `--compositor` or `--term` is provided.
 
 - Both `--compositor` and `--term` are required; providing only one results in an error.
-- Headless-only flags (`--privesc`, `--git`, `--git-deps`, `--all-features`, `--include-deps`, `--exclude-deps`, `--replace-configs`, `--replace-configs-all`, `--yes`, `--dux-search`, `--dux-calendar`, `--dux-files`, `--dux-greeter` and their deprecated aliases) are rejected in TUI mode.
+- Headless-only flags (`--privesc`, `--git`, `--git-deps`, `--all-features`, `--include-deps`, `--exclude-deps`, `--replace-configs`, `--replace-configs-all`, `--yes`, `--dux-search`, `--dux-calendar`, `--dux-greeter` and their deprecated aliases) are rejected in TUI mode.
 - Positional arguments are not accepted.
 
 ### Log file location
