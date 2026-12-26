@@ -113,7 +113,26 @@ func (cd *ConfigDeployer) deployConfigurationsInternal(_ context.Context, wm dep
 	}
 
 	terminalResults, err := cd.deployTerminalSelective(terminal, replaceConfigs)
-	return append(results, terminalResults...), err
+	results = append(results, terminalResults...)
+	if err != nil {
+		return results, err
+	}
+
+	if shouldReplaceConfig(replaceConfigs, "Fastfetch") {
+		fastfetchResults, fastfetchErr := cd.DeployFastfetchConfig()
+		results = append(results, fastfetchResults...)
+		if fastfetchErr != nil {
+			return results, fastfetchErr
+		}
+	}
+	if shouldReplaceConfig(replaceConfigs, "Fish") {
+		fishResult, fishErr := cd.DeployFishConfig()
+		results = append(results, fishResult)
+		if fishErr != nil {
+			return results, fishErr
+		}
+	}
+	return results, nil
 }
 
 func configPrimaryPaths(configType string) []string {
@@ -131,6 +150,10 @@ func configPrimaryPaths(configType string) []string {
 		return []string{filepath.Join(configDir, "kitty", "kitty.conf")}
 	case "Alacritty":
 		return []string{filepath.Join(configDir, "alacritty", "alacritty.toml")}
+	case "Fastfetch":
+		return []string{filepath.Join(configDir, "fastfetch", "config.jsonc")}
+	case "Fish":
+		return []string{filepath.Join(configDir, "fish", "config.fish")}
 	}
 	return nil
 }
@@ -205,6 +228,82 @@ func (cd *ConfigDeployer) DeployTerminal(terminal deps.Terminal) ([]DeploymentRe
 	default:
 		return nil, fmt.Errorf("unsupported terminal")
 	}
+}
+
+func (cd *ConfigDeployer) DeployFastfetchConfig() ([]DeploymentResult, error) {
+	home := os.Getenv("HOME")
+	configDir := filepath.Join(home, ".config", "fastfetch")
+	if err := os.MkdirAll(configDir, 0o755); err != nil {
+		return nil, fmt.Errorf("failed to create fastfetch config directory: %w", err)
+	}
+
+	files := []struct {
+		name    string
+		content string
+	}{
+		{name: "config.jsonc", content: FastfetchConfig},
+		{name: "ascii.txt", content: FastfetchAscii},
+		{name: "ascii-narrow.txt", content: FastfetchAsciiNarrow},
+	}
+
+	var results []DeploymentResult
+	for _, file := range files {
+		path := filepath.Join(configDir, file.name)
+		result := DeploymentResult{ConfigType: "Fastfetch", Path: path}
+		if _, err := os.Stat(path); err == nil {
+			existingData, err := os.ReadFile(path)
+			if err != nil {
+				result.Error = fmt.Errorf("failed to read existing config: %w", err)
+				return results, result.Error
+			}
+			timestamp := time.Now().Format("2006-01-02_15-04-05")
+			result.BackupPath = path + ".backup." + timestamp
+			if err := os.WriteFile(result.BackupPath, existingData, 0o644); err != nil {
+				result.Error = fmt.Errorf("failed to create backup: %w", err)
+				return results, result.Error
+			}
+			cd.log(fmt.Sprintf("Backed up existing config to %s", result.BackupPath))
+		}
+		if err := os.WriteFile(path, []byte(file.content), 0o644); err != nil {
+			result.Error = fmt.Errorf("failed to write config: %w", err)
+			return results, result.Error
+		}
+		result.Deployed = true
+		cd.log(fmt.Sprintf("Successfully deployed fastfetch %s", file.name))
+		results = append(results, result)
+	}
+
+	return results, nil
+}
+
+func (cd *ConfigDeployer) DeployFishConfig() (DeploymentResult, error) {
+	path := filepath.Join(os.Getenv("HOME"), ".config", "fish", "config.fish")
+	result := DeploymentResult{ConfigType: "Fish", Path: path}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		result.Error = fmt.Errorf("failed to create fish config directory: %w", err)
+		return result, result.Error
+	}
+	if _, err := os.Stat(path); err == nil {
+		existingData, err := os.ReadFile(path)
+		if err != nil {
+			result.Error = fmt.Errorf("failed to read existing config: %w", err)
+			return result, result.Error
+		}
+		timestamp := time.Now().Format("2006-01-02_15-04-05")
+		result.BackupPath = path + ".backup." + timestamp
+		if err := os.WriteFile(result.BackupPath, existingData, 0o644); err != nil {
+			result.Error = fmt.Errorf("failed to create backup: %w", err)
+			return result, result.Error
+		}
+		cd.log(fmt.Sprintf("Backed up existing config to %s", result.BackupPath))
+	}
+	if err := os.WriteFile(path, []byte(FishConfig), 0o644); err != nil {
+		result.Error = fmt.Errorf("failed to write config: %w", err)
+		return result, result.Error
+	}
+	result.Deployed = true
+	cd.log("Successfully deployed fish configuration")
+	return result, nil
 }
 
 func (cd *ConfigDeployer) deployNiriConfig(terminalCommand string, useSystemd bool) (DeploymentResult, error) {

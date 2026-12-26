@@ -369,7 +369,7 @@ function migrateToVersion(obj, targetVersion) {
                 spacing: settings.dankBarSpacing !== undefined ? settings.dankBarSpacing : 4,
                 innerPadding: settings.dankBarInnerPadding !== undefined ? settings.dankBarInnerPadding : 4,
                 bottomGap: settings.dankBarBottomGap !== undefined ? settings.dankBarBottomGap : 0,
-                transparency: settings.dankBarTransparency !== undefined ? settings.dankBarTransparency : 1.0,
+                transparency: settings.dankBarTransparency !== undefined ? settings.dankBarTransparency : 0.85,
                 widgetTransparency: settings.dankBarWidgetTransparency !== undefined ? settings.dankBarWidgetTransparency : 1.0,
                 squareCorners: settings.dankBarSquareCorners !== undefined ? settings.dankBarSquareCorners : false,
                 noBackground: settings.dankBarNoBackground !== undefined ? settings.dankBarNoBackground : false,

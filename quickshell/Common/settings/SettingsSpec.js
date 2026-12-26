@@ -96,7 +96,7 @@ var LOCAL_SPEC = {
         def: true
     },
     popupTransparency: {
-        def: 0.8,
+        def: 0.9,
         coerce: Util.percentToUnit,
         onChange: "regenFollowingTerminals"
     },
