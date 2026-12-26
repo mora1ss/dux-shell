@@ -166,8 +166,12 @@ func TestNautilusIsOfferedAndMapped(t *testing.T) {
 		"gentoo":   NewGentooDistribution(Registry["gentoo"], nil),
 	}
 	for id, d := range distros {
+		dependencies, err := d.DetectDependenciesWithTerminal(context.Background(), deps.WindowManagerNiri, deps.TerminalKitty)
+		if err != nil {
+			t.Fatal(err)
+		}
 		offered := false
-		for _, dep := range d.DetectDependencies(context.Background(), deps.WindowManagerNiri) {
+		for _, dep := range dependencies {
 			if dep.Name == "nautilus" {
 				offered = true
 				break
