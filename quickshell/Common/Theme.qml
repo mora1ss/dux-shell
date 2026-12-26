@@ -40,7 +40,7 @@ Singleton {
         return useAuto ? Math.max(4, spacing) : manualValue;
     }
 
-    property string currentTheme: "purple"
+    property string currentTheme: "nebula"
     property string currentThemeCategory: "generic"
     property bool isLightMode: typeof SessionData !== "undefined" ? SessionData.isLightMode : false
     property bool colorsFileLoadFailed: false
@@ -245,7 +245,7 @@ Singleton {
 
     readonly property var currentThemeData: {
         if (currentTheme === "custom") {
-            return customThemeData || StockThemes.getThemeByName("purple", isLightMode);
+            return customThemeData || StockThemes.getThemeByName("nebula", isLightMode);
         } else if (currentTheme === dynamic) {
             return buildExtractedDynamicMode(isLightMode ? "light" : "dark", "Dynamic");
         } else {
@@ -1548,7 +1548,7 @@ Singleton {
 
     function resolveCustomTheme(themeData, colorMode) {
         if (!themeData)
-            return StockThemes.getThemeByName("purple", colorMode === "light");
+            return StockThemes.getThemeByName("nebula", colorMode === "light");
 
         var baseColors = {};
         if (themeData.dark || themeData.light) {

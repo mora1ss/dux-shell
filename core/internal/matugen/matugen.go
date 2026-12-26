@@ -568,6 +568,7 @@ func buildOnce(opts *Options) (bool, error) {
 
 	// Before the gate: a newly picked icon theme needs its overlay even when the colors did not move.
 	iconTheme, regenerated := syncIconFolders(opts)
+	nebulaRecolored := syncNebulaIcons(opts, iconTheme)
 	syncQtengine := func() {
 		// qtengine points at the .colors file kcolorscheme writes, so it is skipped along with it.
 		if opts.ShouldSkipTemplate("qtengine") || opts.ShouldSkipTemplate("kcolorscheme") || !QtengineActive() {
@@ -578,7 +579,7 @@ func buildOnce(opts *Options) (bool, error) {
 		}
 	}
 	if !changed {
-		if regenerated {
+		if regenerated || nebulaRecolored {
 			syncQtengine()
 		}
 		return false, nil
@@ -668,6 +669,34 @@ func syncIconFolders(opts *Options) (string, bool) {
 		log.Infof("Folder icons recolored: %s", state.Applied)
 	}
 	return state.Applied, state.Applied != before
+}
+
+func syncNebulaIcons(opts *Options, iconTheme string) bool {
+	name := strings.TrimSpace(iconTheme)
+	if name == "" {
+		name = strings.TrimSpace(opts.IconTheme)
+	}
+	base := strings.ToLower(name)
+	if base != "nebula-icons-accent" && base != "nebula-icons-purple" {
+		return false
+	}
+	script := filepath.Join(opts.ShellDir, "scripts", "recolor_nebula_icons.py")
+	if _, err := os.Stat(script); err != nil {
+		return false
+	}
+	if _, err := os.Stat(filepath.Join(utils.XDGDataHome(), "icons", "Nebula-Icons-purple")); err != nil {
+		if _, err2 := os.Stat(filepath.Join(opts.ShellDir, "assets", "icons", "Nebula-Icons-purple")); err2 != nil {
+			return false
+		}
+	}
+	cmd := exec.Command("python3", "-I", script, opts.StateDir, string(opts.Mode), opts.ShellDir)
+	output, err := cmd.CombinedOutput()
+	if err != nil {
+		log.Warnf("Failed to recolor Nebula icons: %v (%s)", err, strings.TrimSpace(string(output)))
+		return false
+	}
+	log.Infof("Nebula icons recolored: %s", name)
+	return true
 }
 
 func (opts *Options) iconFolderOptions() iconfolders.Options {

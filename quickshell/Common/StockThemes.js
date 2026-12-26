@@ -3,6 +3,26 @@
 
 const StockThemes = {
   DARK: {
+    nebula: {
+      name: "Nebula",
+      primary: "#D0BCFF",
+      primaryText: "#381E72",
+      primaryContainer: "#4F378B",
+      secondary: "#CCC2DC",
+      surface: "#141218",
+      surfaceText: "#E6E0E9",
+      surfaceVariant: "#49454F",
+      surfaceVariantText: "#CAC4CF",
+      surfaceTint: "#D0BCFF",
+      background: "#141218",
+      backgroundText: "#E6E0E9",
+      outline: "#938F99",
+      surfaceContainerLowest: "#0F0D13",
+      surfaceContainerLow: "#1D1B20",
+      surfaceContainer: "#211F26",
+      surfaceContainerHigh: "#2B2930",
+      surfaceContainerHighest: "#36343B",
+    },
     blue: {
       name: "Blue",
       primary: "#42a5f5",
@@ -209,6 +229,26 @@ const StockThemes = {
     },
   },
   LIGHT: {
+    nebula: {
+      name: "Nebula Light",
+      primary: "#6750A4",
+      primaryText: "#FFFFFF",
+      primaryContainer: "#EADDFF",
+      secondary: "#625B71",
+      surface: "#FEF7FF",
+      surfaceText: "#1D1B20",
+      surfaceVariant: "#E7E0EC",
+      surfaceVariantText: "#49454F",
+      surfaceTint: "#6750A4",
+      background: "#FEF7FF",
+      backgroundText: "#1D1B20",
+      outline: "#79747E",
+      surfaceContainerLowest: "#FFFFFF",
+      surfaceContainerLow: "#F7F2FA",
+      surfaceContainer: "#F3EDF7",
+      surfaceContainerHigh: "#ECE6F0",
+      surfaceContainerHighest: "#E6E0E9",
+    },
     blue: {
       name: "Blue Light",
       primary: "#1976d2",

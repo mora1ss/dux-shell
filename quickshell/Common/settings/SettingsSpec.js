@@ -50,6 +50,9 @@ var LOCAL_SPEC = {
     dockConfigs: {
         def: [DockConfig.create("dock", "Dock")]
     },
+    currentThemeName: {
+        def: "nebula"
+    },
     currentThemeCategory: {
         def: "generic"
     },
@@ -116,7 +119,7 @@ var LOCAL_SPEC = {
         coerce: oneOfOrFirst(DARK_SURFACE_STYLES)
     },
     floatingWindowTransparency: {
-        def: 1.0,
+        def: 0.92,
         coerce: Util.percentToUnit
     },
     floatingWindowForegroundLayers: {
@@ -1200,11 +1203,11 @@ var LOCAL_SPEC = {
         def: "auto"
     },
     iconThemeDark: {
-        def: "System Default",
+        def: "Nebula-Icons-accent",
         onChange: "applyStoredIconTheme"
     },
     iconThemeLight: {
-        def: "System Default",
+        def: "Nebula-Icons-accent",
         onChange: "applyStoredIconTheme"
     },
     iconThemePerMode: {
