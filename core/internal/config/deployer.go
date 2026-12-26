@@ -118,14 +118,14 @@ func (cd *ConfigDeployer) deployConfigurationsInternal(_ context.Context, wm dep
 		return results, err
 	}
 
-	if shouldReplaceConfig(replaceConfigs, "Fastfetch") {
+	if replaceConfigs == nil || replaceConfigs["Fastfetch"] {
 		fastfetchResults, fastfetchErr := cd.DeployFastfetchConfig()
 		results = append(results, fastfetchResults...)
 		if fastfetchErr != nil {
 			return results, fastfetchErr
 		}
 	}
-	if shouldReplaceConfig(replaceConfigs, "Fish") {
+	if replaceConfigs == nil || replaceConfigs["Fish"] {
 		fishResult, fishErr := cd.DeployFishConfig()
 		results = append(results, fishResult)
 		if fishErr != nil {
