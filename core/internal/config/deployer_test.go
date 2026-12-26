@@ -314,6 +314,8 @@ func TestShouldReplaceConfigDeployIfMissing(t *testing.T) {
 		"Ghostty":   false,
 		"Kitty":     false,
 		"Alacritty": false,
+		"Fastfetch": false,
+		"Fish":      false,
 	}
 
 	t.Run("replaceConfigs nil deploys config", func(t *testing.T) {
@@ -403,6 +405,18 @@ func TestShouldReplaceConfigDeployIfMissing(t *testing.T) {
 		err = os.MkdirAll(filepath.Dir(niriPath), 0o755)
 		require.NoError(t, err)
 		err = os.WriteFile(niriPath, []byte("// existing niri config\n"), 0o644)
+		require.NoError(t, err)
+
+		fastfetchPath := filepath.Join(tempDir, ".config", "fastfetch", "config.jsonc")
+		err = os.MkdirAll(filepath.Dir(fastfetchPath), 0o755)
+		require.NoError(t, err)
+		err = os.WriteFile(fastfetchPath, []byte("{}\n"), 0o644)
+		require.NoError(t, err)
+
+		fishPath := filepath.Join(tempDir, ".config", "fish", "config.fish")
+		err = os.MkdirAll(filepath.Dir(fishPath), 0o755)
+		require.NoError(t, err)
+		err = os.WriteFile(fishPath, []byte("# existing fish\n"), 0o644)
 		require.NoError(t, err)
 
 		logChan := make(chan string, 100)
@@ -701,9 +715,15 @@ func TestNiriReplaceBindsKeepsMainConfig(t *testing.T) {
 	mainBackups, err := filepath.Glob(mainPath + ".backup.*")
 	require.NoError(t, err)
 	assert.Empty(t, mainBackups)
-	require.Len(t, results, 1)
-	assert.Equal(t, BindsConfigType, results[0].ConfigType)
-	assert.True(t, results[0].Deployed)
+	var bindsResult *DeploymentResult
+	for i := range results {
+		if results[i].ConfigType == BindsConfigType {
+			bindsResult = &results[i]
+			break
+		}
+	}
+	require.NotNil(t, bindsResult)
+	assert.True(t, bindsResult.Deployed)
 }
 
 func TestHyprlandKeptConfigStillRefreshesDMSBinds(t *testing.T) {
@@ -740,10 +760,16 @@ func TestHyprlandKeptConfigStillRefreshesDMSBinds(t *testing.T) {
 		assert.Equal(t, want, string(got), path)
 	}
 	assert.NoFileExists(t, filepath.Join(dmsDir, "input.lua"))
-	require.Len(t, results, 1)
-	assert.Equal(t, BindsConfigType, results[0].ConfigType)
-	assert.True(t, results[0].Deployed)
-	backup, err := os.ReadFile(results[0].BackupPath)
+	var bindsResult *DeploymentResult
+	for i := range results {
+		if results[i].ConfigType == BindsConfigType {
+			bindsResult = &results[i]
+			break
+		}
+	}
+	require.NotNil(t, bindsResult)
+	assert.True(t, bindsResult.Deployed)
+	backup, err := os.ReadFile(bindsResult.BackupPath)
 	require.NoError(t, err)
 	assert.Equal(t, "-- stale stock binds\n", string(backup))
 
