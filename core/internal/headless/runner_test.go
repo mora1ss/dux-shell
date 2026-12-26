@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/duxlabs-dev/dux-shell/core/internal/deps"
-	"github.com/duxlabs-dev/dux-shell/core/internal/distros"
 )
 
 func TestParseWindowManager(t *testing.T) {
